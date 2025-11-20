@@ -5,7 +5,7 @@ export interface Recipe {
   strCategory?: string;
   strArea?: string;
   strInstructions?: string;
-  [key: string]: any; // For dynamic ingredient and measure properties
+  [key: string]: any; 
 }
 
 export interface RecipeDetails extends Recipe {
