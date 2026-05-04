@@ -1,26 +1,43 @@
-import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { Tabs } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
 
-function TabBarIcon(props) {
-  return <FontAwesome size={28} {...props} />;
-}
-
-export default function TabLayout() {
-
+// Al 2-lea navigator: Tabs
+export default function TabsLayout() {
   return (
-    <Tabs>
+    <Tabs
+      screenOptions={{
+        tabBarActiveTintColor: '#e2725b',
+        tabBarInactiveTintColor: '#888',
+        headerStyle: { backgroundColor: '#e2725b' },
+        headerTintColor: '#fff',
+        headerTitleStyle: { fontWeight: '700' },
+      }}
+    >
       <Tabs.Screen
-        name="recipes"
+        name="index"
         options={{
-          title: 'Recipes',
-          tabBarIcon: ({ color }) => <TabBarIcon name="book" color={color} />,
+          title: 'Explorează',
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="search" size={size} color={color} />
+          ),
         }}
       />
       <Tabs.Screen
-        name="personal"
+        name="add"
         options={{
-          title: 'Personal',
-          tabBarIcon: ({ color }) => <TabBarIcon name="user" color={color} />,
+          title: 'Rețetă nouă',
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="add-circle-outline" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="saved"
+        options={{
+          title: 'Rețetele mele',
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="bookmark" size={size} color={color} />
+          ),
         }}
       />
     </Tabs>
