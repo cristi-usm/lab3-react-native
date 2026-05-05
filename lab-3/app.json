@@ -28,7 +28,13 @@
     },
     "plugins": [
       "expo-router",
-      "expo-sqlite"
+      "expo-sqlite",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Aplicația are nevoie de acces la galerie pentru a alege imagini pentru rețete."
+        }
+      ]
     ]
   }
 }
